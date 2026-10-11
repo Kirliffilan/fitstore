@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import CartContext from "./CartContext";
 
 function CartProvider({ children }) {
@@ -8,18 +8,33 @@ function CartProvider({ children }) {
     return savedCart ? JSON.parse(savedCart) : [];
   });
   const [toast, setToast] = useState(null);
+  const toastTimerRef = useRef(null);
 
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
 
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) {
+        clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
   function showToast(message) {
     setToast({ message });
 
-    window.clearTimeout(showToast.timer);
-    showToast.timer = window.setTimeout(() => {
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = setTimeout(() => {
       setToast(null);
     }, 2000);
+  }
+
+  function clearCart() {
+    setCart([]);
   }
 
   function addToCart(product) {
@@ -81,6 +96,7 @@ function CartProvider({ children }) {
         addToCart,
         removeFromCart,
         changeQuantity,
+        clearCart,
         toast,
         hideToast,
       }}

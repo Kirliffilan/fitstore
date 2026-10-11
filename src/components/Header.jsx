@@ -16,38 +16,67 @@ function Header() {
     pathname.startsWith("/product/");
 
   return (
-    <header className="site-header">
-      <div className="site-header__inner">
-        <Link
-          className={`site-header__brand ${homeActive ? "site-header__brand--active" : ""}`}
-          aria-current={homeActive ? "page" : undefined}
-          to="/"
-        >
-          FitStore
-        </Link>
+    <>
+      <header className="site-header">
+        <div className="site-header__inner">
+          <Link
+            className={`site-header__brand ${homeActive ? "site-header__brand--active" : ""}`}
+            aria-current={homeActive ? "page" : undefined}
+            to="/"
+          >
+            FitStore
+          </Link>
 
-        <nav className="site-header__nav" aria-label="Основная навигация">
-          <Link
-            className={`site-header__link ${catalogActive ? "site-header__link--active" : ""}`}
-            aria-current={catalogActive ? "page" : undefined}
-            to="/catalog"
+          <nav
+            className="site-header__nav site-header__nav--desktop"
+            aria-label="Основная навигация"
           >
-            Каталог
-          </Link>
-          <Link
-            className={`site-header__link ${pathname === "/cart" ? "site-header__link--active" : ""}`}
-            aria-current={pathname === "/cart" ? "page" : undefined}
-            aria-label={`Корзина, товаров: ${cartCount}`}
-            to="/cart"
-          >
-            Корзина
-            <span className="site-header__cart-count" aria-hidden="true">
-              {cartCount}
-            </span>
-          </Link>
-        </nav>
-      </div>
-    </header>
+            <Link
+              className={`site-header__link ${catalogActive ? "site-header__link--active" : ""}`}
+              aria-current={catalogActive ? "page" : undefined}
+              to="/catalog"
+            >
+              Каталог
+            </Link>
+            <Link
+              className={`site-header__link ${pathname === "/cart" ? "site-header__link--active" : ""}`}
+              aria-current={pathname === "/cart" ? "page" : undefined}
+              aria-label={`Корзина, товаров: ${cartCount}`}
+              to="/cart"
+            >
+              Корзина
+              <span className="site-header__cart-count" aria-hidden="true">
+                {cartCount}
+              </span>
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      <nav
+        className="site-header__nav site-header__nav--mobile"
+        aria-label="Мобильная навигация"
+      >
+        <Link
+          className={`site-header__link ${catalogActive ? "site-header__link--active" : ""}`}
+          aria-current={catalogActive ? "page" : undefined}
+          to="/catalog"
+        >
+          Каталог
+        </Link>
+        <Link
+          className={`site-header__link ${pathname === "/cart" ? "site-header__link--active" : ""}`}
+          aria-current={pathname === "/cart" ? "page" : undefined}
+          aria-label={`Корзина, товаров: ${cartCount}`}
+          to="/cart"
+        >
+          Корзина
+          <span className="site-header__cart-count" aria-hidden="true">
+            {cartCount}
+          </span>
+        </Link>
+      </nav>
+    </>
   );
 }
 

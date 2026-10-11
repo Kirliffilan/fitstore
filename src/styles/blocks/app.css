@@ -19,10 +19,8 @@
   @apply ml-2 text-gray-300 transition hover:text-white;
 }
 
-@media (max-width: 767px) {
+@media (orientation: portrait) {
   .app-layout {
-    padding-bottom: calc(
-      var(--mobile-header-height) + env(safe-area-inset-bottom)
-    );
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
   }
 }

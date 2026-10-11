@@ -7,17 +7,47 @@
   @apply mb-8 text-4xl font-bold;
 }
 .catalog__controls {
-  @apply mb-6 flex flex-col gap-4 md:flex-row;
+  @apply mb-6 flex flex-col gap-4 md:flex-row md:items-center;
 }
 .catalog__input,
 .catalog__select {
   @apply rounded-lg border border-gray-300 px-4 py-2;
 }
 .catalog__input {
-  @apply w-full;
+  @apply w-full md:flex-1;
+}
+.catalog__grid-toggle {
+  @apply flex items-center gap-2;
+}
+.catalog__grid-toggle-label {
+  @apply text-sm font-medium text-gray-700;
+}
+.catalog__grid-options {
+  @apply flex gap-1;
+}
+.catalog__grid-options--mobile {
+  @apply flex md:hidden;
+}
+.catalog__grid-options--desktop {
+  @apply hidden md:flex;
+}
+.catalog__grid-btn {
+  @apply rounded border border-gray-300 px-3 py-1 text-sm font-medium transition hover:bg-gray-100;
+}
+.catalog__grid-btn--active {
+  @apply border-black bg-black text-white hover:bg-gray-800;
+}
+.catalog__categories-wrapper {
+  @apply mb-8;
+}
+.catalog__categories-toggle {
+  @apply flex w-full items-center justify-between rounded-lg border border-gray-300 bg-white px-4 py-3 font-medium md:hidden;
 }
 .catalog__categories {
-  @apply mb-8 flex flex-wrap gap-3;
+  @apply mt-3 hidden flex-wrap gap-3 md:flex;
+}
+.catalog__categories.catalog__categories--open {
+  @apply flex;
 }
 .catalog__category {
   @apply rounded-lg bg-gray-200 px-5 py-2 transition hover:bg-gray-300;
@@ -26,5 +56,20 @@
   @apply bg-black text-white hover:bg-gray-800;
 }
 .catalog__grid {
-  @apply grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3;
+  @apply grid gap-6;
+}
+.catalog__grid--cols-1 {
+  @apply grid-cols-1;
+}
+.catalog__grid--cols-2 {
+  @apply grid-cols-2;
+}
+.catalog__grid--cols-3 {
+  @apply grid-cols-3;
+}
+.catalog__grid--cols-4 {
+  @apply grid-cols-4;
+}
+.catalog__grid--cols-5 {
+  @apply grid-cols-5;
 }

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useCart } from "../context/useCart";
 import products from "../data/products";
@@ -10,13 +11,17 @@ function ProductPage() {
   const { addToCart } = useCart();
   const returnTo = location.state?.returnTo;
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [id]);
+
   const product = products.find((item) => item.id === Number(id));
 
   function handleBack() {
-    if (returnTo?.key) {
-      navigate(-1);
+    if (returnTo?.pathname) {
+      navigate(`${returnTo.pathname}${returnTo.search || ""}`);
     } else {
-      navigate("/catalog", { replace: true });
+      navigate(-1);
     }
   }
 
@@ -34,35 +39,41 @@ function ProductPage() {
 
   return (
     <section className="product-page">
-      <button type="button" onClick={handleBack} className="product-page__back">
-        Назад
-      </button>
+      <div className="product-page__top-bar">
+        <div className="product-page__breadcrumbs">
+          <Link to="/" className="product-page__breadcrumb">
+            Главная
+          </Link>
 
-      <div className="product-page__breadcrumbs">
-        <Link to="/" className="product-page__breadcrumb">
-          Главная
-        </Link>
+          <span>/</span>
 
-        <span>/</span>
+          <Link to="/catalog" className="product-page__breadcrumb">
+            Каталог
+          </Link>
 
-        <Link to="/catalog" className="product-page__breadcrumb">
-          Каталог
-        </Link>
+          <span>/</span>
 
-        <span>/</span>
+          <Link
+            to={`/catalog/${encodeURIComponent(product.mainCategory)}`}
+            className="product-page__breadcrumb"
+          >
+            {product.mainCategory}
+          </Link>
 
-        <Link
-          to={`/catalog/${encodeURIComponent(product.mainCategory)}`}
-          className="product-page__breadcrumb"
+          <span>/</span>
+
+          <span className="product-page__breadcrumb--current">
+            {product.name}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleBack}
+          className="product-page__back"
         >
-          {product.mainCategory}
-        </Link>
-
-        <span>/</span>
-
-        <span className="product-page__breadcrumb--current">
-          {product.name}
-        </span>
+          Назад
+        </button>
       </div>
 
       <div className="product-page__card">

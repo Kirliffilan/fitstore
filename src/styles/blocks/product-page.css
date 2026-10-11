@@ -3,8 +3,11 @@
 .product-page {
   @apply mx-auto max-w-6xl p-8;
 }
+.product-page__top-bar {
+  @apply mb-6 flex flex-wrap items-center justify-between gap-4;
+}
 .product-page__breadcrumbs {
-  @apply mb-6 flex items-center gap-2 text-gray-500;
+  @apply flex flex-wrap items-center gap-2 text-gray-500;
 }
 .product-page__breadcrumb {
   @apply hover:text-black;
@@ -55,5 +58,5 @@
   @apply mt-8 w-full rounded-xl bg-green-600 py-4 text-xl text-white transition hover:bg-green-700;
 }
 .product-page__back {
-  @apply mb-5 inline-flex w-fit rounded bg-black px-5 py-2 text-white transition hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
+  @apply inline-flex w-fit rounded bg-black px-5 py-2 text-white transition hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
 }

@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import categories from "../data/categories";
+import { categoryNames, knowledgeBase } from "../data/chatbotKnowledge";
 import "../styles/blocks/chatbot.css";
-
-const categoryNames = categories.map((category) => category.name);
 
 function clearChatCloseTimer(closeTimer) {
   clearTimeout(closeTimer.current);
@@ -19,49 +17,6 @@ function scheduleChatClose(closeTimer, setIsOpen, setIsClosing) {
     closeTimer.current = null;
   }, 220);
 }
-
-const knowledgeBase = [
-  {
-    keywords: ["цена", "стоимость", "сколько стоит", "дешево", "дорого"],
-    answer:
-      "Цены указаны прямо в карточках товаров, а итог по корзине пересчитывается автоматически. Если хотите, могу помочь подобрать товар по бюджету.",
-  },
-  {
-    keywords: ["доставка", "доставку", "доставить", "как работает доставка"],
-    answer:
-      "Доставка осуществляется по городу, и условия уточняются при оформлении заказа. Обычно срок доставки зависит от выбранного товара и района.",
-  },
-  {
-    keywords: ["оплата", "платить", "картой", "какие способы оплаты"],
-    answer:
-      "Оплата доступна онлайн, картой при оформлении и при получении заказа. Выбирайте удобный способ на этапе оформления.",
-  },
-  {
-    keywords: ["срок", "сроки", "когда прийдет", "когда придет", "когда"],
-    answer:
-      "Обычно сборка и отправка заказа занимают 1–3 рабочих дня, затем товар доставляется в зависимости от вашего региона.",
-  },
-  {
-    keywords: [
-      "консультация",
-      "подсказать",
-      "выбор",
-      "что выбрать",
-      "подобрать",
-    ],
-    answer:
-      "Я могу помочь подобрать оборудование под ваши цели: для дома, силовых тренировок, кардио, йоги или кроссфита. Напишите, что вы хотите тренировать.",
-  },
-  {
-    keywords: ["привет", "hello", "hi", "здравствуйте"],
-    answer:
-      "Здравствуйте! Я помогу с выбором товаров, расскажу про доставку, оплату и сроки заказа.",
-  },
-  {
-    keywords: ["пока", "до свидания", "bye"],
-    answer: "До свидания! Будем рады помочь с покупкой ещё раз.",
-  },
-];
 
 function ChatBot() {
   const [isOpen, setIsOpen] = useState(false);
