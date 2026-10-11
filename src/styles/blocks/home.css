@@ -1,0 +1,152 @@
+@reference "tailwindcss";
+
+.home__hero {
+  @apply flex min-h-[500px] items-center bg-cover bg-center bg-no-repeat px-8;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)),
+    url("../../assets/parallax/hero-gym.jpg");
+  background-attachment: fixed;
+}
+
+.home__hero-inner {
+  @apply mx-auto w-full max-w-7xl;
+}
+.home__hero-card {
+  @apply max-w-xl rounded-3xl bg-white/10 p-8 text-white shadow-2xl backdrop-blur-sm;
+  animation: home-float 5s ease-in-out infinite;
+}
+.home__eyebrow {
+  @apply mb-3 text-sm uppercase tracking-[0.2em] text-green-300;
+}
+.home__hero-title {
+  @apply max-w-2xl text-5xl font-bold;
+}
+.home__hero-description {
+  @apply mt-5 max-w-xl text-xl text-gray-100;
+}
+.home__hero-actions {
+  @apply mt-8 flex flex-wrap gap-4;
+}
+.home__hero-action {
+  @apply inline-block rounded-xl px-8 py-3 font-semibold text-white transition;
+}
+.home__hero-action--primary {
+  @apply bg-green-600 hover:bg-green-700;
+}
+.home__hero-action--secondary {
+  @apply border border-white/60 bg-white/10 hover:bg-white/20;
+}
+.home__benefits,
+.home__categories,
+.home__popular {
+  @apply mx-auto max-w-7xl px-8;
+}
+.home__benefits {
+  @apply py-12;
+}
+.home__benefit-grid {
+  @apply mb-8 grid gap-4 md:grid-cols-3;
+}
+.home__benefit {
+  @apply rounded-2xl border border-gray-200 bg-white p-6 shadow-sm;
+}
+.home__benefit-title {
+  @apply text-xl font-bold;
+}
+.home__benefit-text {
+  @apply mt-2 text-gray-600;
+}
+.home__categories {
+  @apply py-12;
+}
+.home__section-title {
+  @apply mb-8 text-4xl font-bold;
+}
+.home__category-slider {
+  @apply relative px-[10px];
+  --swiper-navigation-color: white;
+  --swiper-navigation-size: 18px;
+}
+.home__category-card {
+  @apply block overflow-hidden rounded-xl border border-gray-200 shadow-md transition hover:shadow-xl;
+}
+.home__category-image {
+  @apply h-48 w-full object-cover transition duration-500;
+}
+.home__category-card:hover .home__category-image {
+  @apply scale-110;
+}
+.home__category-name {
+  @apply p-4 text-center font-bold;
+}
+.home__popular {
+  @apply pb-12;
+}
+.home__product-grid {
+  @apply grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3;
+}
+
+@keyframes home-float {
+  0%,
+  100% {
+    transform: translateY(5px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.home__section-header {
+  @apply mb-8 flex items-center justify-between;
+  gap: 2rem;
+}
+.home__section-action {
+  @apply inline-flex min-h-12 items-center justify-center rounded-xl bg-green-600 px-6 py-3 font-bold text-white shadow-md transition hover:bg-green-700 hover:shadow-lg;
+}
+
+.home__section-header .home__section-title {
+  margin-bottom: 0;
+}
+
+.home__section-title {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .home__hero {
+    min-height: 440px;
+    padding-inline: 1rem;
+  }
+
+  .home__hero-card {
+    padding: 1.5rem;
+  }
+
+  .home__hero-title {
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+
+  .home__categories,
+  .home__benefits,
+  .home__popular {
+    padding-inline: 1rem;
+  }
+
+  .home__section-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .home__section-title {
+    font-size: 2.25rem;
+    line-height: 1.1;
+  }
+
+  .home__section-action {
+    align-self: flex-end;
+    width: fit-content;
+  }
+}

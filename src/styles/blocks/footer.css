@@ -1,0 +1,9 @@
+@reference "tailwindcss";
+
+.site-footer {
+  @apply bg-zinc-900 py-5 text-center text-white;
+}
+
+.site-footer__text {
+  @apply m-0;
+}

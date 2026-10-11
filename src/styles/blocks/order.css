@@ -1,0 +1,98 @@
+@reference "tailwindcss";
+
+.order {
+  @apply mx-auto max-w-6xl p-8;
+}
+.order--empty,
+.order--submitted {
+  @apply max-w-3xl;
+}
+.order--submitted {
+  @apply text-center;
+}
+.order__title {
+  @apply mb-8 text-4xl font-bold;
+}
+.order__title--empty {
+  @apply mb-6;
+}
+.order__success {
+  @apply rounded-2xl border border-green-200 bg-green-50 p-10 shadow-sm;
+}
+.order__success-title {
+  @apply text-4xl font-bold text-green-700;
+}
+.order__message {
+  @apply mt-4 text-lg text-gray-700;
+}
+.order__layout {
+  @apply grid gap-8 lg:grid-cols-[1.2fr_0.8fr];
+}
+.order__form,
+.order__summary {
+  @apply rounded-2xl border border-gray-200 bg-white p-6 shadow-sm;
+}
+.order__fields {
+  @apply grid gap-5 md:grid-cols-2;
+}
+.order__field {
+  @apply flex flex-col gap-2 text-sm font-medium text-gray-700;
+}
+.order__field--wide {
+  @apply md:col-span-2;
+}
+.order__input,
+.order__textarea {
+  @apply rounded-lg border border-gray-300 px-3 py-3 outline-none focus:border-green-500;
+}
+.order__payment {
+  @apply mt-6;
+}
+.order__payment-title {
+  @apply mb-3 text-sm font-medium text-gray-700;
+}
+.order__payment-options {
+  @apply flex flex-wrap gap-3;
+}
+.order__payment-option {
+  @apply flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-3;
+}
+.order__comment {
+  @apply mt-6;
+}
+.order__submit {
+  @apply mt-8 w-full rounded-xl bg-green-600 px-6 py-3 text-lg font-semibold text-white transition hover:bg-green-700;
+}
+.order__summary-title {
+  @apply mb-5 text-2xl font-bold;
+}
+.order__summary-items {
+  @apply space-y-4;
+}
+.order__summary-item {
+  @apply flex items-center justify-between gap-3 border-b border-gray-200 pb-3 last:border-none last:pb-0;
+}
+.order__summary-name {
+  @apply font-medium;
+}
+.order__summary-quantity {
+  @apply text-sm text-gray-500;
+}
+.order__summary-price {
+  @apply font-semibold;
+}
+.order__summary-total {
+  @apply mt-6 border-t border-gray-200 pt-4;
+}
+.order__summary-total-row {
+  @apply flex items-center justify-between text-lg font-semibold;
+}
+.order__back {
+  @apply mt-6 inline-block rounded-xl bg-black px-5 py-3 text-white transition hover:bg-gray-800;
+}
+.order__empty {
+  @apply rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center shadow-sm;
+}
+.order__back--success {
+  @apply rounded-xl bg-green-600 px-6 py-3 text-white hover:bg-green-700;
+}

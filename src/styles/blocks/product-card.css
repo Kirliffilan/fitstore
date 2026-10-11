@@ -1,0 +1,41 @@
+@reference "tailwindcss";
+
+.product-card {
+  @apply relative flex flex-col rounded-xl border border-gray-300 bg-white p-5 shadow-md transition hover:shadow-xl;
+}
+
+.product-card__overlay {
+  @apply absolute inset-0 z-10 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600;
+}
+
+.product-card__image {
+  @apply h-56 w-full rounded-lg object-contain;
+}
+
+.product-card__title {
+  @apply mt-4 text-xl font-bold;
+}
+
+.product-card__description {
+  @apply mt-2 line-clamp-2 text-gray-600;
+}
+
+.product-card__price {
+  @apply mt-3 text-xl font-bold text-green-600;
+}
+
+.product-card__actions {
+  @apply relative z-20 mt-auto flex gap-3 pt-5;
+}
+
+.product-card__action {
+  @apply flex-1 rounded px-4 py-3 text-center transition;
+}
+
+.product-card__action--details {
+  @apply bg-black text-white hover:bg-gray-800;
+}
+
+.product-card__action--cart {
+  @apply bg-green-600 text-white hover:bg-green-700;
+}

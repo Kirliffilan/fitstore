@@ -1,0 +1,28 @@
+@reference "tailwindcss";
+
+.app-layout {
+  @apply flex min-h-screen flex-col bg-gray-50 text-gray-900;
+}
+.app-layout__main {
+  @apply flex-1;
+}
+.app-layout__toast {
+  @apply fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-zinc-900 px-5 py-3 text-sm font-medium text-white shadow-2xl;
+}
+.app-layout__toast-content {
+  @apply flex items-center gap-3;
+}
+.app-layout__toast-icon {
+  @apply text-base;
+}
+.app-layout__toast-close {
+  @apply ml-2 text-gray-300 transition hover:text-white;
+}
+
+@media (max-width: 767px) {
+  .app-layout {
+    padding-bottom: calc(
+      var(--mobile-header-height) + env(safe-area-inset-bottom)
+    );
+  }
+}

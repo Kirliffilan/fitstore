@@ -1,0 +1,96 @@
+@reference "tailwindcss";
+
+.cart {
+  @apply mx-auto max-w-5xl p-8;
+}
+.cart__heading {
+  @apply mb-8 flex flex-wrap items-baseline justify-between gap-3;
+}
+.cart__title {
+  @apply mb-0 text-4xl font-bold;
+}
+.cart__heading-total {
+  @apply text-lg font-bold;
+}
+.cart__empty {
+  @apply border border-gray-200 bg-white p-6 shadow-sm;
+}
+.cart__empty {
+  @apply rounded-2xl border-dashed p-10 text-center;
+}
+.cart__empty-title {
+  @apply text-2xl font-semibold text-gray-700;
+}
+.cart__empty-text {
+  @apply mt-3 text-gray-500;
+}
+.cart__link {
+  @apply mt-6 inline-block rounded-xl bg-black px-6 py-3 text-white transition hover:bg-gray-800;
+}
+.cart__items {
+  @apply space-y-6;
+  padding-bottom: 8rem;
+}
+.cart__item {
+  @apply flex flex-col justify-between gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm md:flex-row md:items-center;
+}
+.cart__item-name {
+  @apply text-xl font-bold;
+}
+.cart__item-price {
+  @apply mt-1 text-gray-600;
+}
+.cart__quantity {
+  @apply flex items-center gap-3;
+}
+.cart__quantity-button {
+  @apply rounded bg-gray-200 px-3 py-1 transition hover:bg-gray-300;
+}
+.cart__quantity-value {
+  @apply min-w-6 text-center font-medium;
+}
+.cart__remove {
+  @apply rounded bg-red-600 px-3 py-1 text-white transition hover:bg-red-700;
+}
+.cart__total {
+  @apply fixed z-50;
+  right: 1rem;
+  bottom: 1rem;
+}
+.cart__checkout {
+  @apply inline-flex items-center justify-center rounded-xl bg-green-600 px-6 py-3 font-medium text-white transition hover:bg-green-700;
+}
+
+.app-layout:has(.cart__total) .site-footer {
+  padding-bottom: 6rem;
+}
+
+@media (max-width: 767px) {
+  .cart {
+    @apply w-full px-4 py-6;
+  }
+
+  .cart__items,
+  .cart__item {
+    width: 100%;
+  }
+
+  .cart__items {
+    padding-bottom: 10rem;
+  }
+
+  .cart__quantity {
+    justify-content: space-between;
+  }
+
+  .cart__total {
+    bottom: calc(
+      var(--mobile-header-height) + env(safe-area-inset-bottom) + 0.5rem
+    );
+    right: 1rem;
+  }
+
+  .cart__checkout {
+    @apply whitespace-nowrap px-4 py-3 text-sm;
+  }
+}
