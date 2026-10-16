@@ -38,7 +38,6 @@ function Catalog() {
     return isMobile ? "2" : "3";
   });
 
-  // Обновляем дефолтную сетку при ресайзе/смене ориентации
   useEffect(() => {
     function handleResize() {
       const isMobile = window.innerWidth < 768;
