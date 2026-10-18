@@ -31,6 +31,11 @@ function Cart() {
           {cart.map((item) => (
             <div key={item.id} className="cart__item">
               <div>
+                <img
+                  className="cart__item-image"
+                  src={item.image}
+                  alt={item.name}
+                />
                 <h2 className="cart__item-name">{item.name}</h2>
                 <p className="cart__item-price">{item.price} ₽</p>
               </div>
